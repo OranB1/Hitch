@@ -1,3 +1,4 @@
+import DeleteAccount from "./DeleteAccount";
 import ProfileForm from "./ProfileForm";
 
 export default function ProfilePage() {
@@ -8,6 +9,9 @@ export default function ProfilePage() {
         Photo, bio, and CV, shown to posters when you apply to an opportunity.
       </p>
       <ProfileForm />
+      <div className="mt-12">
+        <DeleteAccount />
+      </div>
     </main>
   );
 }

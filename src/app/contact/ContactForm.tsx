@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Button } from "@/components/Button";
 import { submitContactForm, type ContactFormState } from "./actions";
@@ -94,6 +95,10 @@ export default function ContactForm({ initialTopic }: { initialTopic: ContactTop
       <Button type="submit" disabled={pending} size="lg">
         {pending ? "Sending…" : "Send message"}
       </Button>
+      <p className="text-caption text-ash">
+        We use your details only to reply to you. See the{" "}
+        <Link href="/privacy" className="text-acid-lime underline underline-offset-2">privacy notice</Link>.
+      </p>
     </form>
   );
 }

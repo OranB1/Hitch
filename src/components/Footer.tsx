@@ -14,6 +14,8 @@ const FOOTER_NAV = [
     items: [
       { label: "About", href: "/about" },
       { label: "Contact", href: "/contact" },
+      { label: "Privacy notice", href: "/privacy" },
+      { label: "Terms of use", href: "/terms" },
     ],
   },
 ];

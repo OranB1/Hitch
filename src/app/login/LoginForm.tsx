@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 // Matches Supabase's own per-user email rate limit. Resending sooner would just fail, so the
@@ -116,6 +117,12 @@ export default function LoginForm({ forPosting = false }: { forPosting?: boolean
       >
         {status === "sending" ? "Sending…" : "Send sign-in link"}
       </button>
+      <p className="text-caption text-ash">
+        By continuing, you agree to the{" "}
+        <Link href="/terms" className="text-acid-lime underline underline-offset-2">terms of use</Link>{" "}and confirm
+        you&apos;ve read the{" "}
+        <Link href="/privacy" className="text-acid-lime underline underline-offset-2">privacy notice</Link>.
+      </p>
     </form>
   );
 }

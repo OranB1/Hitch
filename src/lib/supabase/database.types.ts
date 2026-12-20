@@ -328,6 +328,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      delete_my_account: {
+        Args: never
+        Returns: undefined
+      }
       get_accepted_contact_email: {
         Args: { p_application_id: string }
         Returns: string
