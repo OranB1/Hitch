@@ -279,6 +279,8 @@ export default function MarketplaceBrowser({ initialTaskType }: { initialTaskTyp
         .from("opportunities")
         .select("*")
         .eq("status", "open")
+        // A post whose application deadline has passed can't be applied to, so it isn't open.
+        .or(`deadline.is.null,deadline.gte.${new Date().toISOString().slice(0, 10)}`)
         .order("created_at", { ascending: false });
       if (oppsError) throw oppsError;
       if (opps) {
@@ -998,6 +1000,7 @@ export default function MarketplaceBrowser({ initialTaskType }: { initialTaskTyp
                       onChange={(e) => setCoverNote(e.target.value)}
                       rows={3}
                       placeholder="Optional note to the poster"
+                      aria-label="Note to the poster (optional)"
                       className="w-full rounded-inputs border border-graphite bg-black/[0.025] px-[14px] py-[12px] text-[14px] text-mist focus:border-mist focus:outline-none"
                     />
                     {applyError && <p className="mt-2 text-caption text-coral-red">{applyError}</p>}

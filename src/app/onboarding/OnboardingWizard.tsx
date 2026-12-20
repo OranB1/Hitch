@@ -124,6 +124,7 @@ export default function OnboardingWizard() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
   const [demo, setDemo] = useState(false);
 
@@ -214,6 +215,7 @@ export default function OnboardingWizard() {
 
   async function handleSubmit() {
     setSaving(true);
+    setSaveError(null);
 
     if (demo) {
       // Demo mode: walk through the real flow and routing, but there's no real user to
@@ -227,7 +229,7 @@ export default function OnboardingWizard() {
 
       const inSpecialtyTraining = form.role === "doctor_applicant" && form.grade === "IN_SPECIALTY_TRAINING";
 
-      await supabase.from("profiles").upsert({
+      const { error: saveErr } = await supabase.from("profiles").upsert({
         id: user.id,
         email: user.email,
         role: form.role,
@@ -248,6 +250,11 @@ export default function OnboardingWizard() {
       });
 
       setSaving(false);
+      // Don't tell someone they're set up when nothing was saved.
+      if (saveErr) {
+        setSaveError("We couldn't save your answers. Please try again in a moment.");
+        return;
+      }
     }
 
     if (form.role === "consultant_registrar") {
@@ -560,6 +567,11 @@ export default function OnboardingWizard() {
             {saving ? "Saving…" : isLastStep ? "Finish" : "Next"}
           </button>
         </div>
+        {saveError && (
+          <p role="alert" className="mt-4 text-body-sm text-coral-red">
+            {saveError}
+          </p>
+        )}
       </div>
     </div>
   );

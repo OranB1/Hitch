@@ -21,7 +21,7 @@ export default function DemoModeButton() {
   return (
     <button
       onClick={toggle}
-      className={`fixed right-4 top-1/2 z-50 -translate-y-1/2 rounded-buttons border px-3 py-2 text-[12px] font-[510] shadow-xl transition-colors ${
+      className={`mt-8 inline-flex min-h-[44px] items-center rounded-buttons border px-4 text-[13px] font-[510] transition-colors ${
         active
           ? "border-acid-lime bg-acid-lime/10 text-acid-lime"
           : "border-graphite bg-carbon text-fog hover:border-smoke hover:text-mist"
