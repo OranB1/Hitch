@@ -54,8 +54,8 @@ const POSTER_POINTS = [
   },
 ];
 
-// A made-up audit shown the way the marketplace shows a match: ticks for what is met, red for what is
-// missing. No percentage, because any figure here would be invented.
+// A made-up audit shown the way the marketplace shows a match: ticks for what is met, red for a
+// missing requirement, grey for a missing nice-to-have. No percentage, because any figure here would be invented.
 const MATCH_EXAMPLE = {
   title: "Re-audit: VTE risk assessment completed within a day of admission",
   department: "General Surgery",
@@ -78,15 +78,21 @@ function ExampleTag() {
   );
 }
 
-// Colour is never the only signal: a tick or a cross carries the meaning, with a screen-reader word.
-function Mark({ met }: { met: boolean }) {
+// Same marks as the board: a tick for met, a red cross only when a *required* item is missing, and a
+// grey circle for a missing nice-to-have. Red for every gap put a cross right above "Every
+// requirement met". Colour is never the only signal; each mark has a screen-reader word.
+function Mark({ met, required }: { met: boolean; required: boolean }) {
+  const tone = met ? "text-pulse-green" : required ? "text-coral-red" : "text-ash";
   return (
-    <span className={`w-4 shrink-0 text-center ${met ? "text-pulse-green" : "text-coral-red"}`}>
-      <span aria-hidden="true">{met ? "\u2713" : "\u2715"}</span>
-      <span className="sr-only">{met ? "Has:" : "Missing:"}</span>
+    <span className={`w-4 shrink-0 text-center ${tone}`}>
+      <span aria-hidden="true">{met ? "\u2713" : required ? "\u2715" : "\u25cb"}</span>
+      <span className="sr-only">{met ? "Has:" : required ? "Missing (required):" : "Not yet:"}</span>
     </span>
   );
 }
+
+const checkTone = (met: boolean, required: boolean) =>
+  met ? "text-mist" : required ? "text-coral-red" : "text-ash";
 
 export default function Home() {
   return (
@@ -183,8 +189,8 @@ export default function Home() {
                     key={c.label}
                     className="flex items-baseline gap-[10px] border-t-[0.5px] border-graphite py-2 text-body-sm first:border-t-0"
                   >
-                    <Mark met={c.met} />
-                    <span className={c.met ? "text-mist" : "text-coral-red"}>{c.label}</span>
+                    <Mark met={c.met} required={c.required} />
+                    <span className={checkTone(c.met, c.required)}>{c.label}</span>
                     {c.required && (
                       <span className="ml-auto shrink-0 rounded-badges bg-[#efe8dc] px-2 text-[13px] font-[510] text-paper">
                         Required
@@ -229,8 +235,8 @@ export default function Home() {
                       <ul className="mt-1 grid gap-x-4 gap-y-1 sm:grid-cols-2">
                         {MATCH_EXAMPLE.checks.map((c, j) => (
                           <li key={c.label} className="flex items-baseline gap-[6px] text-[14px]">
-                            <Mark met={a.has[j]} />
-                            <span className={a.has[j] ? "text-mist" : "text-coral-red"}>{c.label}</span>
+                            <Mark met={a.has[j]} required={c.required} />
+                            <span className={checkTone(a.has[j], c.required)}>{c.label}</span>
                           </li>
                         ))}
                       </ul>
